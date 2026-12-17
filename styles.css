@@ -1,0 +1,76 @@
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #f4f7f5;
+  color: #16201a;
+  line-height: 1.5;
+}
+
+.hero {
+  background: #0f5132;
+  color: #ffffff;
+  padding: 20px;
+}
+
+.hero h1 {
+  margin: 6px 0;
+  font-size: 1.6rem;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.panel {
+  background: #ffffff;
+  border: 1px solid #d7e2db;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.map-box {
+  height: 340px;
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+}
+
+.chart-wrap {
+  position: relative;
+  height: 300px;
+  width: 100%;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin-top: 8px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  border: 1px solid #cbd5e1;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background: #eef4f0;
+}
+
+.btn {
+  background: #0f766e;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 12px;
+  cursor: pointer;
+}

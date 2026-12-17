@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peringatan Dini Kebakaran Gambut Sabangau</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <p>NIM Digit Terakhir: 3 • Peta Lokasi Pengamatan • Aplikasi Statis</p>
+    <h1>Sistem Informasi Peringatan Dini Kebakaran Lahan Gambut Sabangau</h1>
+    <p id="status-data">Memuat dataset sabangau_sample.csv...</p>
+    <p id="ringkasan-risiko">Status Hari Terakhir: -</p>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <h2>Peta Lokasi Pengamatan (Konsep Digit 3)</h2>
+      <p>Titik pengamatan di kawasan Sabangau, Kalimantan Tengah. Klik penanda untuk melihat status dan proyeksi h = 4.</p>
+      <div id="peta-sabangau" class="map-box"></div>
+    </section>
+
+    <section class="panel">
+      <h2>W1 & W2 — Grafik Muka Air Tanah (Water Table) dan Imputasi</h2>
+      <p>Data asli (biru) dibanding Interpolasi Linier (hijau) dan Moving Average 3 hari (kuning).</p>
+      <div class="chart-wrap">
+        <canvas id="grafikWT"></canvas>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>W3 — Evaluasi Imputasi (Sembunyikan ~10% Data Valid)</h2>
+      <button id="btn-uji" type="button" class="btn">Uji Ulang Acak 10%</button>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Metode Imputasi</th>
+              <th>RMSE (m)</th>
+              <th>MAPE (%)</th>
+              <th>Keterangan</th>
+            </tr>
+          </thead>
+          <tbody id="hasil-evaluasi"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>W4 — Proyeksi Muka Air Tanah (h = 4)</h2>
+      <p id="alasan-proyeksi"></p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Langkah (h)</th>
+              <th>Hari Ke-</th>
+              <th>Proyeksi WT (m)</th>
+              <th>Kelas Risiko</th>
+            </tr>
+          </thead>
+          <tbody id="tabel-proyeksi"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>W5 — Aturan 4 Kelas Risiko & Rekomendasi Tindakan</h2>
+      <p>Berbasis ambang kritis muka air tanah -0,4 m serta kelembapan tanah dan curah hujan.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Kelas</th>
+              <th>Kriteria Aturan</th>
+              <th>Rekomendasi Tindakan</th>
+            </tr>
+          </thead>
+          <tbody id="tabel-aturan"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>W1 — Cuplikan Tabel Data Sensor (20 Baris Pertama)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Hari (day-)</th>
+              <th>Temperature</th>
+              <th>Water Table</th>
+              <th>Soil Moisture</th>
+              <th>Rainfall</th>
+            </tr>
+          </thead>
+          <tbody id="isi-tabel"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>W6 — Metodologi dan Keterbatasan</h2>
+      <div id="metodologi-teks"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
